@@ -717,7 +717,7 @@ async function startCheckout(productId) {
     toast("⏳", "Preparing secure checkout...");
     
     // මේක තමයි ඔයාගේ අලුත් Vercel API එකට යන ලින්ක් එක
-    const backendUrl = "/api/payments/checkout-params"; 
+    const backendUrl = "https://pro-pdf-maker.vercel.app/"; 
 
     try {
         const token = await currentUser.getIdToken();
