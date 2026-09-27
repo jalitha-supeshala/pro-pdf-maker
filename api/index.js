@@ -1,15 +1,3 @@
-{
-  "name": "pdf-maker-backend",
-  "version": "1.0.0",
-  "main": "api/index.js",
-  "dependencies": {
-    "cors": "^2.8.5",
-    "crypto": "^1.0.1",
-    "express": "^4.18.2",
-    "firebase-admin": "^11.11.0",
-    "md5": "^2.3.0"
-  }
-}
 const express = require('express');
 const crypto = require('crypto');
 const admin = require('firebase-admin');
