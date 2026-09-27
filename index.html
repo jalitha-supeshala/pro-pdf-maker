@@ -121,6 +121,7 @@
 
 <!-- RESULT -->
 <section id="view-result" class="view"><div class="hero"><div class="result-icon">✅</div><h1>PDF ready</h1><p>Your document has been generated locally.</p></div><div class="card file-result"><div class="pdf-icon">PDF</div><div class="result-info"><b id="resultName">My_Photos.pdf</b><span><span id="resultPages">0</span> pages • <span id="resultSize">0 KB</span></span></div></div><div class="card" style="margin-top:10px;padding:14px"><div class="result-actions" style="padding:0"><button class="btn primary" id="actualDownloadBtn" type="button" onclick="downloadLast()">📥 Download</button><button class="btn" id="shareBtn" type="button" onclick="shareLast()" style="display:none">🔗 Share</button></div><div class="result-secondary" style="margin-top:8px"><button class="btn ghost" type="button" onclick="previewLast()">👁 Open PDF preview</button><button class="btn" type="button" onclick="go('history');loadHistory()">🕘 History</button></div></div><button class="btn" style="width:100%;margin-top:12px" type="button" onclick="go('files')">← Back to workspace</button><button class="btn danger" style="width:100%;margin-top:8px" type="button" onclick="newProject()">＋ Create another PDF</button></section>
+  <button class="btn" style="width:100%;margin-top:8px; border: 1px solid var(--primary); color: var(--primary);" type="button" onclick="window.open('https://omg10.com/4/11903871', '_blank')">🎁 Support Developer (Watch Ad)</button>
 </main>
 </div>
 
@@ -556,7 +557,27 @@ async function generatePDF(){
   }
 }
 
-function downloadLast(){if(!state.lastPdf){toast("No PDF","Create a PDF first.");return}const b=$("actualDownloadBtn");b.disabled=true;b.innerHTML="⏳ Downloading…";try{const url=URL.createObjectURL(state.lastPdf.blob);const a=document.createElement("a");a.href=url;a.download=state.lastPdf.name;a.rel="noopener";a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);if(state.settings.notifications)toast("📥 Download started","Check your Downloads folder.")}finally{setTimeout(()=>{b.disabled=false;b.innerHTML="📥 Download"},700)}}
+function downloadLast(){
+    if(!state.lastPdf){toast("No PDF","Create a PDF first.");return}
+    const b=$("actualDownloadBtn");b.disabled=true;b.innerHTML="⏳ Downloading…";
+    try{
+        // Free ප්ලෑන් එකේ අයට විතරක් Ad එක පෙන්නන කොටස
+        if(state.ent.plan === "Free") {
+            window.open("https://omg10.com/4/11903871", "_blank");
+        }
+        
+        const url=URL.createObjectURL(state.lastPdf.blob);
+        const a=document.createElement("a");
+        a.href=url;a.download=state.lastPdf.name;a.rel="noopener";
+        a.style.display="none";document.body.appendChild(a);
+        a.click();a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),5000);
+        if(state.settings.notifications)toast("📥 Download started","Check your Downloads folder.")
+    }finally{
+        setTimeout(()=>{b.disabled=false;b.innerHTML="📥 Download"},700)
+    }
+}
+
 async function shareLast(){if(!state.lastPdf){toast("No PDF","Create a PDF first.");return}const file=new File([state.lastPdf.blob],state.lastPdf.name,{type:"application/pdf"});try{if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({title:state.lastPdf.name,text:"Created with PRO PDF Maker",files:[file]});else{downloadLast();toast("Sharing unavailable","Downloaded instead.")}}catch(e){if(e?.name!=="AbortError")toast("Share failed","Browser could not share.")}}
 function previewLast(){if(!state.lastPdf){toast("No PDF","Create a PDF first.");return}const url=URL.createObjectURL(state.lastPdf.blob);const opened=window.open(url,"_blank","noopener,noreferrer");if(!opened)toast("Preview blocked","Allow pop-ups to open the PDF preview.");setTimeout(()=>URL.revokeObjectURL(url),30000)}
 
