@@ -1,4 +1,6 @@
-# Pro PDF Maker
+# Pro PDF Maker — Online PDF Maker by Jalitha Supeshala
+
+*Pro PDF Maker is an online PDF maker web tool by Jalitha Supeshala for creating PDF documents in the browser.*
 
 A web tool for creating PDF documents in the browser.
 
